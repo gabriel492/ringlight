@@ -12,7 +12,8 @@ Site de uma página da LZ Audiovisual (videomaker Luiza).
 | `index.html` | Conteúdo da página e dados para o Google (meta tags e JSON-LD) |
 | `styles.css` | Todos os estilos |
 | `main.js` | Interações: janela de contato, cena do celular, menu, relógio do visor e formulário |
-| `fonts/` | Cinzel e Plus Jakarta Sans (licença OFL, arquivos `OFL-*.txt`) |
+| `links/` | Página de links para a bio do Instagram, em `/links` (`index.html`, `links.css` e as imagens dela) |
+| `fonts/` | Cinzel e Plus Jakarta Sans (licença OFL, arquivos `OFL-*.txt`); a versão `-light` só é usada em `/links` |
 | `clips/` | Foto da abertura, print do perfil do Instagram e os reels do portfólio |
 | `og-image.jpg` | Imagem que aparece ao compartilhar o link (1200x630) |
 | `.htaccess` | Configuração da HostGator: HTTPS, cabeçalhos de segurança, compressão e cache |
@@ -39,7 +40,7 @@ e abrir http://localhost:8000. (Os vídeos precisam de um servidor que aceite re
    - `index.html`, `styles.css`, `main.js`, `.htaccess`
    - `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `logo-lz.png`, `og-image.jpg`
    - `luiza.jpeg`, `lz.jpg`, `robots.txt`, `sitemap.xml`
-   - as pastas `clips/` e `fonts/` inteiras
+   - as pastas `clips/`, `fonts/` e `links/` inteiras
 4. Arquivos que **não** precisam subir: `README.md`, `vercel.json`, `.gitignore` e a pasta `.git`.
 5. O `.htaccess` começa com ponto e fica oculto: no Gerenciador de Arquivos, em "Configurações", marcar "Mostrar arquivos ocultos" para conferir que ele foi.
 
@@ -48,7 +49,16 @@ e abrir http://localhost:8000. (Os vídeos precisam de um servidor que aceite re
 Trocar `https://ringlight-two.vercel.app/` pelo endereço definitivo em:
 
 - `index.html` (canonical, `og:url`, `og:image` e JSON-LD)
+- `links/index.html` (canonical, `og:url` e `og:image`)
 - `robots.txt` e `sitemap.xml`
+
+## Página de links
+
+Fica em `/links` e é independente do site: tem o próprio CSS e só reaproveita as fontes e os ícones. Para trocar um cartão, editar o `<a class="card …">` correspondente em `links/index.html`:
+
+- `card-wide` ocupa a linha inteira; sem ela, o cartão ocupa metade.
+- cores: `brown`, `terracotta`, `sand` e `outline`.
+- o `<small>` é a linha de cima e o `<b>` é a palavra em negrito.
 
 ## Formulário de contato
 

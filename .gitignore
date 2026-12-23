@@ -10,3 +10,6 @@ node_modules/
 # variáveis de ambiente e segredos
 .env
 .env.*
+
+# prints de teste
+/o_*.png
