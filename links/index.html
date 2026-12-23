@@ -33,7 +33,7 @@
 </head>
 <body>
 
-    <!-- parede pintada do estúdio: só aparece em telas largas, dos lados da coluna -->
+    <!-- parede pintada do estúdio em telas largas: fica dos lados da coluna -->
     <div class="wall" aria-hidden="true">
         <svg class="wall-left" viewBox="0 0 520 900" preserveAspectRatio="none"><path d="M0,0 H330 C430,60 470,190 452,320 C436,440 330,500 326,590 C323,650 372,690 350,760 C334,812 286,840 280,900 H0 Z"/></svg>
         <svg class="wall-right" viewBox="0 0 520 900" preserveAspectRatio="none">
@@ -44,19 +44,39 @@
     </div>
 
     <main>
-        <header class="cover">
-            <img src="../links/luiza-lz.webp" alt="Luiza segurando o celular gigante de madeira da LZ Audiovisual" width="1200" height="900" fetchpriority="high">
-            <div class="cover-id">
-                <h1>LZ Audiovisual</h1>
-                <p>Luiza · videomaker · eventos e marcas</p>
-            </div>
-        </header>
+        <!-- no celular e no tablet a parede passa por trás da foto, da frase e dos cartões: cada trecho tem o seu pedaço das formas -->
+        <div class="band top">
+            <svg class="wall-phone" viewBox="0 0 390 302" preserveAspectRatio="none" aria-hidden="true">
+                <path class="sand" d="M390,0 H316 C300,14 296,30 304,48 C318,84 366,96 366,150 C366,196 376,236 390,250 Z"/>
+                <path class="terra" d="M0,0 H232 C262,8 284,34 276,70 C262,140 150,230 112,302 H0 Z"/>
+            </svg>
+            <header class="cover">
+                <img src="../links/luiza-lz.webp" alt="Luiza segurando o celular gigante de madeira da LZ Audiovisual" width="1200" height="900" fetchpriority="high">
+                <div class="cover-id">
+                    <h1>LZ Audiovisual</h1>
+                    <p>Luiza · videomaker · eventos e marcas</p>
+                </div>
+            </header>
+        </div>
 
-        <div class="motto">
+        <div class="band motto">
+            <svg class="wall-phone" viewBox="0 0 390 129" preserveAspectRatio="none" aria-hidden="true">
+                <path class="sand" d="M390,50 C368,52 354,70 350,88 C347,103 344,115 336,129 H390 Z"/>
+                <path class="tongue" d="M390,14 H368 C352,14 343,26 343,40 C343,55 354,64 369,69 C380,73 387,82 390,94 Z"/>
+                <path class="terra" d="M0,-2 H113 L112,0 C102,16 64,14 50,30 C37,45 42,70 36,92 C32,106 26,118 22,129 H0 Z"/>
+            </svg>
             <p class="motto-main">Vídeos que fazem sua marca ser lembrada</p>
             <p class="motto-steps"><span>roteiro</span> <span><b>gravação</b></span> <span>edição</span></p>
         </div>
 
+        <div class="band links">
+            <svg class="wall-phone" viewBox="0 0 390 660" preserveAspectRatio="none" aria-hidden="true">
+                <path class="terra" d="M0,-2 H22.7 L22,0 C14,22 11,60 0,82 Z"/>
+                <path class="sand" d="M390,-2 H337.2 L336,0 C322,24 288,66 281,118 C274,174 330,238 390,246 Z"/>
+                <path class="sand" d="M390,372 C350,380 300,420 304,476 C308,528 352,540 340,580 C330,612 276,626 268,660 H390 Z"/>
+                <path class="tongue" d="M390,574 H300 C262,574 238,586 238,602 C238,620 276,624 308,632 C344,641 366,632 390,652 Z"/>
+                <path class="terra" d="M0,284 C12,302 64,326 108,342 C176,366 150,430 92,466 C66,482 52,492 42,502 C20,522 22,548 60,562 C118,582 176,590 190,622 C196,638 190,650 186,660 H0 Z"/>
+            </svg>
         <nav class="cards" aria-label="Links">
             <a class="card card-wide brown" href="https://wa.me/5541984614507?text=Ol%C3%A1%2C%20Luiza!%20Vim%20pelo%20link%20da%20bio%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">
                 <span class="card-text"><small>para a sua marca ou evento</small> <span>peça seu <b>orçamento</b></span></span>
@@ -91,6 +111,7 @@
         </nav>
 
         <footer>eventos e conteúdos que contam <b>histórias</b></footer>
+        </div>
     </main>
 
     <!-- CONTAGEM DE VISITAS: colar aqui o mesmo código da Cloudflare que está no fim do index.html do site -->

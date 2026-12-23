@@ -9,8 +9,12 @@
 
 *, ::before, ::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--offwhite); }
-body { position: relative; min-height: 100vh; min-height: 100svh; margin: 0; padding: max(20px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(30px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); background: var(--offwhite); color: var(--marrom); font: 300 14px/1.45 "Plus Jakarta Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-main { position: relative; width: 100%; max-width: 430px; margin: 0 auto; }
+body { position: relative; min-height: 100vh; min-height: 100svh; margin: 0; background: var(--offwhite); color: var(--marrom); font: 300 14px/1.45 "Plus Jakarta Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+main { position: relative; }
+/* coluna de até 430px no centro; as formas da parede ocupam a largura toda por trás dela */
+.band { position: relative; padding: 0 max(18px, env(safe-area-inset-right), calc(50% - 215px)) 0 max(18px, env(safe-area-inset-left), calc(50% - 215px)); }
+.top { z-index: 1; padding-top: max(20px, env(safe-area-inset-top)); }
+.links { padding-bottom: max(30px, env(safe-area-inset-bottom)); }
 h1, p { margin: 0; }
 b { font-weight: 700; }
 img, svg { display: block; }
@@ -25,14 +29,14 @@ a { color: inherit; text-decoration: none; }
 .cover-id p { margin-top: 6px; font-size: 13px; font-weight: 400; }
 
 /* frase */
-.motto { padding: 22px 8px 21px; text-align: center; }
-.motto-main { max-width: 17em; margin: 0 auto; font-family: "Cinzel", serif; font-weight: 700; font-size: 19px; line-height: 1.22; text-wrap: balance; }
-.motto-steps { display: flex; justify-content: center; margin-top: 9px; font-size: 14px; color: var(--texto-suave); }
+.motto { padding-top: 22px; padding-bottom: 21px; text-align: center; }
+.motto-main { position: relative; max-width: 17em; margin: 0 auto; font-family: "Cinzel", serif; font-weight: 700; font-size: 19px; line-height: 1.22; text-wrap: balance; }
+.motto-steps { position: relative; display: flex; justify-content: center; margin-top: 9px; font-size: 14px; color: var(--texto-suave); }
 .motto-steps span { padding: 0 10px; line-height: 1.2; }
 .motto-steps span + span { border-left: 1px solid #CDBDA8; }
 
 /* cartões */
-.cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.cards { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 150px; padding: 18px; overflow: hidden; border-radius: 22px; transition: transform 0.25s ease; }
 .card-wide { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 14px; min-height: 84px; padding: 18px 20px; }
 .card-text { display: block; min-width: 0; }
@@ -49,7 +53,7 @@ a { color: inherit; text-decoration: none; }
 .terracotta .go { background: rgba(255, 255, 255, 0.2); color: #fff; }
 .sand { background: var(--areia); }
 .sand .go { background: var(--marrom); color: var(--offwhite); }
-.outline { box-shadow: inset 0 0 0 1px var(--linha); }
+.outline { background: var(--offwhite); box-shadow: inset 0 0 0 1px var(--linha); }
 .outline .go { box-shadow: inset 0 0 0 1.2px var(--marrom); }
 
 /* três quadros verticais de trabalhos reais no cartão do portfólio */
@@ -57,18 +61,28 @@ a { color: inherit; text-decoration: none; }
 .reels img { width: 23px; height: 41px; object-fit: cover; border-radius: 5px; }
 @media (max-width: 340px) { .reels img:last-child { display: none; } }
 
-footer { padding-top: 28px; text-align: center; font-size: 12px; color: var(--texto-suave); }
+footer { position: relative; padding-top: 28px; text-align: center; font-size: 12px; color: var(--texto-suave); }
 
-/* parede do estúdio ao lado da coluna, em telas largas */
+/* parede do estúdio: no celular e no tablet as formas passam por trás da coluna */
 .wall { display: none; }
+.wall-phone { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } /* os desenhos começam 2px acima do bloco, para não aparecer emenda */
+.wall-phone .sand, .wall .sand { background: none; fill: var(--areia); }
+.wall-phone .tongue, .wall .tongue { fill: var(--marrom); }
+.wall-phone .terra { fill: var(--terracota); }
+@media (max-width: 999px) {
+    .top { padding-top: max(36px, calc(env(safe-area-inset-top) + 16px)); }
+    .motto { padding-top: 28px; padding-bottom: 28px; }
+    .links { padding-bottom: 116px; }
+}
+
+/* e em telas largas, ficam dos lados dela */
 @media (min-width: 1000px) {
     body { overflow-x: hidden; }
     .wall { display: block; position: fixed; inset: 0; overflow: hidden; }
     .wall svg { position: absolute; top: 0; height: 100%; width: calc(50vw - 215px - 60px); }
     .wall-left { left: 0; fill: var(--terracota); }
     .wall-right { right: 0; }
-    .wall .sand { background: none; fill: var(--areia); }
-    .wall .tongue { fill: var(--marrom); }
+    .wall-phone { display: none; }
 }
 
 @media (hover: hover) {
