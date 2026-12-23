@@ -1,5 +1,9 @@
 // LZ Audiovisual — interações do site
 
+// --- ROLAGEM SUAVE: liga só depois que a página abriu; quem chega por um link direto
+// (ex.: da página /links para o portfólio) cai na seção certa sem atravessar o site inteiro ---
+window.addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('smooth-scroll'), 300));
+
 // --- JANELA DE CONTATO: abre por qualquer botão com data-contact="open" ---
 (function () {
     const modal = document.getElementById('contact-modal');
@@ -282,6 +286,7 @@
             .find((el) => !navbar.contains(el));
         if (!under) return null;
         if (under === document.documentElement || under === document.body) return y > 20 ? colorAt(y - 16) : null;
+        if (under.matches('.ab-curve path')) return [185, 80, 45]; // a onda terracota no topo da seção clara
         const block = under.closest('section, footer') || under;
         return block.dataset.warm === 'true' ? [185, 80, 45] : sectionColor(block);
     }

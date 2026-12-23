@@ -9,7 +9,9 @@
 
 /* base (reset mínimo) */
 *, ::before, ::after { box-sizing: border-box; border: 0 solid; }
-html { -webkit-text-size-adjust: 100%; line-height: 1.5; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; line-height: 1.5; }
+/* a rolagem suave só liga depois que a página abriu (main.js), para um link direto cair na seção sem atravessar o site */
+@media (prefers-reduced-motion: no-preference) { html.smooth-scroll { scroll-behavior: smooth; } }
 body { margin: 0; line-height: inherit; background: #140d0a; color: #f4ede6; font-family: "Plus Jakarta Sans", sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; position: relative; }
 ::selection { background: #c2a895; color: #140d0a; }
 h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
@@ -194,7 +196,10 @@ input::placeholder, textarea::placeholder { opacity: 1; color: #9ca3af; }
 @media (prefers-reduced-motion: reduce) { .cm, .cm-panel { transition: none; } }
 
 /* --- SOBRE: fotos verticais sobre as formas da parede do estúdio --- */
-.ab { position: relative; z-index: 20; overflow: hidden; background: var(--lz-offwhite); color: var(--lz-escuro); padding: clamp(140px, 16vw, 220px) 24px clamp(150px, 16vw, 230px); }
+/* scroll-margin-top: onde a tela para quando um link leva até a seção, sem o menu cair em cima da onda ou do título */
+.ab { position: relative; z-index: 20; scroll-margin-top: 28px; overflow: hidden; background: var(--lz-offwhite); color: var(--lz-escuro); padding: clamp(140px, 16vw, 220px) 24px clamp(150px, 16vw, 230px); }
+@media (max-width: 1023px) { .ab { scroll-margin-top: 0; } }
+@media (max-width: 640px) { .ab { scroll-margin-top: -24px; } }
 .ab-curve { position: absolute; top: 0; left: 0; width: 100%; height: clamp(56px, 9vw, 120px); fill: #B9502D; }
 .ab-row { position: relative; max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); align-items: center; gap: clamp(40px, 8vw, 112px); }
 .ab-row + .ab-row { margin-top: clamp(120px, 14vw, 190px); }
@@ -240,7 +245,7 @@ input::placeholder, textarea::placeholder { opacity: 1; color: #9ca3af; }
 }
 
 /* --- CONTATO FINAL: seção terracota, formulário que abre o e-mail com a mensagem pronta --- */
-.ct { position: relative; z-index: 21; background: var(--lz-terracota-fundo); color: var(--lz-offwhite); padding: clamp(48px, 7vw, 96px) 24px clamp(88px, 11vw, 144px); }
+.ct { position: relative; z-index: 21; scroll-margin-top: clamp(0px, 78px - 7vw, 30px); background: var(--lz-terracota-fundo); color: var(--lz-offwhite); padding: clamp(48px, 7vw, 96px) 24px clamp(88px, 11vw, 144px); }
 .ct-curve { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: clamp(50px, 8vw, 110px); fill: var(--lz-terracota-fundo); }
 .ct-inner { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(40px, 8vw, 112px); align-items: start; }
 .ct-title { font-family: 'Cinzel', serif; font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 700; line-height: 1.15; margin-bottom: 20px; }
