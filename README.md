@@ -39,7 +39,7 @@ e abrir http://localhost:8000. (Os vídeos precisam de um servidor que aceite re
 3. Enviar estes arquivos e pastas, mantendo a mesma estrutura:
    - `index.html`, `styles.css`, `main.js`, `.htaccess`
    - `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `logo-lz.png`, `og-image.jpg`
-   - `luiza.jpeg`, `luiza-recorte.webp`, `lz.jpg`, `robots.txt`, `sitemap.xml`
+   - `luiza.jpeg`, `luiza-blazer-recorte.webp`, `lz.jpg`, `robots.txt`, `sitemap.xml`
    - as pastas `clips/`, `fonts/` e `links/` inteiras
 4. Arquivos que **não** precisam subir: `README.md`, `vercel.json`, `.gitignore` e a pasta `.git`.
 5. O `.htaccess` começa com ponto e fica oculto: no Gerenciador de Arquivos, em "Configurações", marcar "Mostrar arquivos ocultos" para conferir que ele foi.
