@@ -13,6 +13,7 @@ Site de uma página da LZ Audiovisual (videomaker Luiza).
 | `styles.css` | Todos os estilos |
 | `main.js` | Interações: janela de contato, cena do celular, menu, relógio do visor e formulário |
 | `links/` | Página de links para a bio do Instagram, em `/links` (`index.html`, `links.css` e as imagens dela) |
+| `equipamentos/` | Página "Meus equipamentos", em `/equipamentos` (usa também `links/links.css`). A lista atual é de exemplo |
 | `fonts/` | Cinzel e Plus Jakarta Sans (licença OFL, arquivos `OFL-*.txt`); a versão `-light` só é usada em `/links` |
 | `clips/` | Foto da abertura, print do perfil do Instagram e os reels do portfólio |
 | `og-image.jpg` | Imagem que aparece ao compartilhar o link (1200x630) |
@@ -40,7 +41,7 @@ e abrir http://localhost:8000. (Os vídeos precisam de um servidor que aceite re
    - `index.html`, `styles.css`, `main.js`, `.htaccess`
    - `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `logo-lz.png`, `og-image.jpg`
    - `luiza.jpeg`, `luiza-blazer-recorte.webp`, `lz.jpg`, `robots.txt`, `sitemap.xml`
-   - as pastas `clips/`, `fonts/` e `links/` inteiras
+   - as pastas `clips/`, `equipamentos/`, `fonts/` e `links/` inteiras
 4. Arquivos que **não** precisam subir: `README.md`, `vercel.json`, `.gitignore` e a pasta `.git`.
 5. O `.htaccess` começa com ponto e fica oculto: no Gerenciador de Arquivos, em "Configurações", marcar "Mostrar arquivos ocultos" para conferir que ele foi.
 
@@ -49,7 +50,7 @@ e abrir http://localhost:8000. (Os vídeos precisam de um servidor que aceite re
 Trocar `https://ringlight-two.vercel.app/` pelo endereço definitivo em:
 
 - `index.html` (canonical, `og:url`, `og:image` e JSON-LD)
-- `links/index.html` (canonical, `og:url` e `og:image`)
+- `links/index.html` e `equipamentos/index.html` (canonical, `og:url` e `og:image`)
 - `robots.txt` e `sitemap.xml`
 
 ## Página de links
