@@ -78,18 +78,15 @@ input::placeholder, textarea::placeholder { opacity: 1; color: #9ca3af; }
 .ps-touch { position: absolute; z-index: 7; inset: auto; left: 0; top: 0; width: 66px; height: 66px; margin: -33px 0 0 -33px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75); opacity: 0; will-change: transform, opacity; }
 .ps-notes { display: none; }
 .ps-end { position: absolute; left: 0; right: 0; padding: 0 24px; text-align: center; opacity: 0; pointer-events: none; will-change: opacity, transform; }
-.ps-end h3 { font-family: 'Cinzel', serif; font-size: clamp(1.5rem, 3.4vw, 2.6rem); font-weight: 700; line-height: 1.2; margin-bottom: 10px; }
-.ps-end p { max-width: 34rem; margin: 0 auto 18px; font-size: 0.95rem; line-height: 1.55; color: #ffffff; }
+.ps-end h3 { font-family: 'Cinzel', serif; font-size: clamp(1.5rem, 3.4vw, 2.6rem); font-weight: 700; line-height: 1.2; margin-bottom: 22px; }
 .ps-end button { padding: 13px 30px; border-radius: 999px; background: #f4ede6; color: #B9502D; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
 .ps-end.is-on { pointer-events: auto; }
 .ps-end.ps-end-side { right: auto; width: min(420px, 34vw); padding: 0; text-align: left; }
 .ps-end.ps-end-side h3 { font-size: clamp(2rem, 3vw, 2.8rem); }
-.ps-end.ps-end-side p { margin-left: 0; }
 /* no celular o texto final fica mais compacto para o aparelho ganhar altura */
 @media (max-width: 1023px) {
     .ps-end { padding: 0 20px; }
-    .ps-end h3 { line-height: 1.1; margin-bottom: 6px; }
-    .ps-end p { font-size: 0.9rem; line-height: 1.4; margin-bottom: 14px; }
+    .ps-end h3 { line-height: 1.1; margin-bottom: 18px; }
 }
 @media (min-width: 1024px) {
     .ps-notes { display: block; position: absolute; inset: 0; pointer-events: none; }
