@@ -2,6 +2,7 @@
 
 /* --- FONTES: arquivos no próprio site (fonts/), sem depender do Google --- */
 @font-face { font-family: "Cinzel"; src: url("fonts/cinzel.woff") format("woff"); font-weight: 500 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans-light.woff") format("woff"); font-weight: 300; font-style: normal; font-display: swap; }
 @font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans.woff") format("woff"); font-weight: 400 700; font-style: normal; font-display: swap; }
 
 /* --- PALETA DA PAREDE DO ESTÚDIO --- */
@@ -18,7 +19,7 @@ h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
 blockquote, dl, dd, h1, h2, h3, h4, h5, h6, hr, figure, p, pre { margin: 0; }
 ol, ul, menu { list-style: none; margin: 0; padding: 0; }
 a { color: inherit; text-decoration: inherit; }
-b, strong { font-weight: bolder; }
+b, strong { font-weight: 700; }
 img, svg, video, canvas, audio, iframe, embed, object { display: block; vertical-align: middle; }
 img, video { max-width: 100%; height: auto; }
 button, input, optgroup, select, textarea { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; }
@@ -35,7 +36,7 @@ input::placeholder, textarea::placeholder { opacity: 1; color: #9ca3af; }
 .nav-brand .lz-mark { transition: transform 0.3s ease; }
 .nav-brand:hover .lz-mark { transform: scale(1.05); }
 .nav-word { font-family: "Cinzel", serif; font-weight: 600; font-size: 0.75rem; line-height: 1rem; letter-spacing: 0.3em; color: #d4c0b0; text-transform: uppercase; padding-left: 0.25rem; border-left: 1px solid rgba(212, 192, 176, 0.3); }
-.nav-cta { color: #e6d7ca; font-size: 0.75rem; line-height: 1rem; letter-spacing: 0.2em; text-transform: uppercase; }
+.nav-cta { color: #e6d7ca; font-size: 1rem; line-height: 1.25rem; }
 .nav-cta:hover { color: #fff; }
 @media (min-width: 1024px) { #navbar { padding-left: 4rem; padding-right: 4rem; } }
 .site-main { position: relative; z-index: 10; }
@@ -62,8 +63,8 @@ input::placeholder, textarea::placeholder { opacity: 1; color: #9ca3af; }
 .ps-stage::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #2d1f18 0%, #140d0a 62%); pointer-events: none; }
 .ps[data-warm="true"] { background: #B9502D; }
 .ps-head { position: absolute; left: 0; right: 0; top: calc(80px + env(safe-area-inset-top)); text-align: center; padding: 0 16px; will-change: opacity, transform; }
-.ps-kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: #c2a895; }
-.ps-title { font-family: 'Cinzel', serif; font-weight: 900; font-size: clamp(2.4rem, 12vw, 9.4rem); line-height: 1.05; letter-spacing: 0.02em; background: linear-gradient(180deg, #F4F1EA 0%, #EDE3C3 22%, #E0A27A 55%, #C4562F 82%, #9E4426 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ps-kicker { font-size: 1rem; font-weight: 400; color: #c2a895; }
+.ps-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: clamp(2.9rem, 15vw, 9.4rem); line-height: 1.1; letter-spacing: -0.045em; padding: 0 0.06em 0.14em; background: linear-gradient(180deg, #F4F1EA 0%, #EDE3C3 22%, #E0A27A 55%, #C4562F 82%, #9E4426 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .ps-phone { position: absolute; left: 50%; top: 50%; width: 390px; height: 800px; border-radius: 64px; background: #0b0706; box-shadow: 0 0 0 2px #5c4336, 0 0 0 5px #1e1410, 0 40px 90px rgba(0, 0, 0, 0.6); will-change: transform; transform: translate(-50%, 60vh); }
 .ps-screen { position: absolute; inset: 12px; border-radius: 52px; overflow: hidden; background: #000; font-family: 'Plus Jakarta Sans', sans-serif; }
 .ps-screen > * { position: absolute; inset: 0; }
@@ -78,8 +79,8 @@ input::placeholder, textarea::placeholder { opacity: 1; color: #9ca3af; }
 .ps-touch { position: absolute; z-index: 7; inset: auto; left: 0; top: 0; width: 66px; height: 66px; margin: -33px 0 0 -33px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75); opacity: 0; will-change: transform, opacity; }
 .ps-notes { display: none; }
 .ps-end { position: absolute; left: 0; right: 0; padding: 0 24px; text-align: center; opacity: 0; pointer-events: none; will-change: opacity, transform; }
-.ps-end h3 { font-family: 'Cinzel', serif; font-size: clamp(1.5rem, 3.4vw, 2.6rem); font-weight: 700; line-height: 1.2; margin-bottom: 22px; }
-.ps-end button { padding: 13px 30px; border-radius: 999px; background: #f4ede6; color: #B9502D; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+.ps-end h3 { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.03em; font-size: clamp(1.5rem, 3.4vw, 2.6rem); font-weight: 300; line-height: 1.2; margin-bottom: 22px; }
+.ps-end button { padding: 13px 30px; border-radius: 999px; background: #f4ede6; color: #B9502D; font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; cursor: pointer; }
 .ps-end.is-on { pointer-events: auto; }
 .ps-end.ps-end-side { right: auto; width: min(420px, 34vw); padding: 0; text-align: left; }
 .ps-end.ps-end-side h3 { font-size: clamp(2rem, 3vw, 2.8rem); }
@@ -93,7 +94,7 @@ input::placeholder, textarea::placeholder { opacity: 1; color: #9ca3af; }
     .ps-note { position: absolute; top: 50%; width: min(24vw, 320px); opacity: 0; will-change: opacity, transform; }
     .ps-note:nth-child(odd) { right: calc(50% + 250px); text-align: right; }
     .ps-note:nth-child(even) { left: calc(50% + 250px); }
-    .ps-note strong { display: block; font-family: 'Cinzel', serif; font-size: 1.75rem; line-height: 1.2; margin-bottom: 8px; }
+    .ps-note strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.03em; font-weight: 300; font-size: 1.75rem; line-height: 1.2; margin-bottom: 8px; }
     .ps-note p { color: #d4c0b0; line-height: 1.55; }
 }
 .ps.ps-static { height: 100vh; height: 100svh; }
@@ -101,7 +102,7 @@ input::placeholder, textarea::placeholder { opacity: 1; color: #9ca3af; }
 @media (max-width: 1023px) {
     .ps-notes { display: block; position: absolute; inset: 0; z-index: 5; pointer-events: none; }
     .ps-note { position: absolute; left: 0; right: 0; top: auto !important; bottom: 0; transform: none !important; padding: 36px 28px calc(2px + env(safe-area-inset-bottom)); text-align: center; opacity: 0; background: linear-gradient(to top, rgba(20, 13, 10, 0.92) 40%, rgba(20, 13, 10, 0.6) 70%, rgba(20, 13, 10, 0)); }
-    .ps-note strong { display: block; font-family: 'Cinzel', serif; font-size: 1.3rem; line-height: 1.05; margin-bottom: 2px; color: #F4F1EA; }
+    .ps-note strong { display: block; font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.03em; font-weight: 300; font-size: 1.3rem; line-height: 1.05; margin-bottom: 2px; color: #F4F1EA; }
     .ps-note p { font-size: 0.92rem; line-height: 1.25; color: #e6d7ca; max-width: 22rem; margin: 0 auto; }
 }
 
@@ -111,7 +112,7 @@ input::placeholder, textarea::placeholder { opacity: 1; color: #9ca3af; }
 .vf-bg { position: absolute; inset: -60px; background: url('clips/hero-luiza-blur.jpg') center / cover; filter: blur(34px) brightness(0.45) saturate(1.1); }
 .vf-hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 30%, rgba(14, 9, 8, 0.78) 100%); }
 .vf-inner { position: relative; z-index: 2; width: 100%; max-width: 1180px; margin: 0 auto; padding: 104px 64px 72px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 64px; }
-.vf-kicker { margin-bottom: 18px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: #c2a895; }
+.vf-kicker { margin-bottom: 18px; font-size: 1rem; font-weight: 400; color: #c2a895; }
 .vf-logo { font-family: 'Cinzel', serif; font-size: clamp(4.5rem, 8vw, 7rem); font-weight: 900; line-height: 1; margin-bottom: 16px; justify-content: flex-start; }
 .vf-title { font-family: 'Cinzel', serif; font-size: clamp(2rem, 3.6vw, 3.2rem); font-weight: 700; line-height: 1.15; margin-bottom: 16px; max-width: 34rem; }
 .vf-text { font-size: 1.05rem; line-height: 1.6; color: #e6d7ca; max-width: 30rem; }
@@ -169,7 +170,7 @@ input::placeholder, textarea::placeholder { opacity: 1; color: #9ca3af; }
 .cm-body { position: relative; padding: 58px 44px 40px; display: flex; flex-direction: column; }
 .cm-close { position: absolute; top: 18px; right: 22px; padding: 6px 2px; font-size: 0.875rem; color: var(--lz-marrom); background: none; border: 0; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(91, 49, 40, 0.4); text-underline-offset: 4px; transition: text-decoration-color 0.2s ease; }
 .cm-close:hover { text-decoration-color: currentColor; }
-.cm-title { font-family: 'Cinzel', serif; font-size: 2.1rem; font-weight: 700; line-height: 1.15; margin-bottom: 12px; }
+.cm-title { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.03em; font-size: 2.1rem; font-weight: 300; line-height: 1.1; margin-bottom: 12px; }
 .cm-lead { font-size: 1rem; line-height: 1.6; color: var(--lz-marrom); max-width: 26rem; margin-bottom: 32px; }
 .cm-list { list-style: none; margin: auto 0 0; padding: 0; border-top: 1px solid rgba(91, 49, 40, 0.22); }
 .cm-list li { border-bottom: 1px solid rgba(91, 49, 40, 0.22); }
@@ -224,10 +225,10 @@ input::placeholder, textarea::placeholder { opacity: 1; color: #9ca3af; }
 .ab-caption { position: absolute; left: 20px; right: 20px; bottom: 13%; text-align: center; font-size: 1.05rem; font-weight: 700; line-height: 1.7; }
 .ab-caption span { padding: 3px 10px; border-radius: 6px; background: var(--lz-marrom); color: #ffffff; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .ab-text { position: relative; z-index: 2; max-width: 34rem; }
-.ab-title { font-family: 'Cinzel', serif; font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 700; line-height: 1.15; margin-bottom: 24px; }
+.ab-title { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.03em; font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 300; line-height: 1.1; margin-bottom: 24px; }
 .ab-text p { font-size: 1.0625rem; line-height: 1.7; color: var(--lz-marrom); }
 .ab-text p + p { margin-top: 16px; }
-.ab-btn { margin-top: 32px; padding: 14px 30px; border-radius: 999px; background: var(--lz-marrom); color: var(--lz-offwhite); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background-color 0.2s ease; }
+.ab-btn { margin-top: 32px; padding: 14px 30px; border-radius: 999px; background: var(--lz-marrom); color: var(--lz-offwhite); font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; cursor: pointer; transition: background-color 0.2s ease; }
 .ab-btn:hover { background: #47251d; }
 .ab-btn:focus-visible { outline: 2px solid var(--lz-marrom); outline-offset: 4px; }
 @media (max-width: 767px) {
@@ -242,7 +243,7 @@ input::placeholder, textarea::placeholder { opacity: 1; color: #9ca3af; }
 .ct { position: relative; z-index: 21; scroll-margin-top: clamp(0px, 78px - 7vw, 30px); background: var(--lz-terracota-fundo); color: var(--lz-offwhite); padding: clamp(48px, 7vw, 96px) 24px clamp(88px, 11vw, 144px); }
 .ct-curve { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: clamp(50px, 8vw, 110px); fill: var(--lz-terracota-fundo); }
 .ct-inner { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(40px, 8vw, 112px); align-items: start; }
-.ct-title { font-family: 'Cinzel', serif; font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 700; line-height: 1.15; margin-bottom: 20px; }
+.ct-title { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.03em; font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 300; line-height: 1.1; margin-bottom: 20px; }
 .ct-intro p { font-size: 1.0625rem; line-height: 1.7; color: #ffffff; max-width: 26rem; }
 .ct-intro .ct-alt { margin-top: 24px; font-size: 0.95rem; }
 .ct-link { padding: 0; background: none; border: 0; color: #ffffff; font: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.55); text-underline-offset: 4px; cursor: pointer; transition: text-decoration-color 0.2s ease; }
@@ -266,7 +267,7 @@ input::placeholder, textarea::placeholder { opacity: 1; color: #9ca3af; }
 /* aviso de mensagem enviada, no lugar dos campos */
 /* alinhado com o "Conte a sua ideia": título na mesma altura e mesmo tamanho, texto igual ao da esquerda */
 .ct-sent { animation: ct-sent-in 0.45s ease both; }
-.ct-sent-title { font-family: 'Cinzel', serif; font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 700; line-height: 1.15; margin-bottom: 20px; color: #ffffff; outline: none; }
+.ct-sent-title { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.03em; font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 300; line-height: 1.1; margin-bottom: 20px; color: #ffffff; outline: none; }
 .ct-sent p { font-size: 1.0625rem; line-height: 1.7; color: #ffffff; max-width: 26rem; margin-bottom: 24px; }
 .ct-sent .ct-again { padding: 0; font-size: 0.95rem; line-height: 1.7; font-weight: 600; color: #ffffff; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; cursor: pointer; }
 .ct-sent .ct-again:hover { text-decoration-thickness: 2.5px; }

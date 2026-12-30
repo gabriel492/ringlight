@@ -13,7 +13,7 @@ Site de uma página da LZ Audiovisual (videomaker Luiza).
 | `styles.css` | Todos os estilos |
 | `main.js` | Interações: janela de contato, cena do celular, menu, relógio do visor e formulário |
 | `links/` | Página de links para a bio do Instagram, em `/links` (`index.html`, `links.css` e as imagens dela) |
-| `fonts/` | Cinzel e Plus Jakarta Sans (licença OFL, arquivos `OFL-*.txt`); a versão `-light` só é usada em `/links` |
+| `fonts/` | Cinzel e Plus Jakarta Sans (licença OFL, arquivos `OFL-*.txt`); a versão `-light` é a dos títulos |
 | `clips/` | Foto da abertura, print do perfil do Instagram e os reels do portfólio |
 | `og-image.jpg` | Imagem que aparece ao compartilhar o link (1200x630) |
 | `.htaccess` | Configuração da HostGator: HTTPS, cabeçalhos de segurança, compressão e cache |
