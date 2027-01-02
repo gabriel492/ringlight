@@ -3,16 +3,17 @@
 // ===== VÍDEOS: é só aqui que se mexe =====
 // Cada vídeo é { video: 'arquivo.mp4', capa: 'arquivo.jpg', sobre: 'descrição curta' }, com os arquivos na pasta clips/.
 // O endereço de cada categoria é /portfolio#id (ex.: /portfolio#casamento). Categoria sem vídeo não aparece na página.
-// PROVISÓRIO: por enquanto os mesmos dois vídeos se repetem nas quatro categorias.
+// PROVISÓRIO: as categorias com "espera: true" ainda usam vídeos repetidos e só aparecem em /portfolio?teste.
+// Quando entrarem os vídeos certos, trocar a lista e apagar o "espera: true".
 const reel1 = { video: 'reel-1.mp4', capa: 'reel-1.jpg', sobre: 'casal de noivos' };
 const reel2 = { video: 'reel-2.mp4', capa: 'reel-2.jpg', sobre: 'making of da noiva' };
 
 const CATEGORIAS = [
     { id: 'casamento', nome: 'Casamento', botao: 'Quero a LZ no meu casamento', assunto: 'o meu casamento', videos: [reel1, reel2] },
-    { id: 'aniversario-infantil', nome: 'Aniversário infantil', botao: 'Quero a LZ no aniversário', assunto: 'um aniversário infantil', videos: [reel2, reel1] },
-    { id: 'corporativo', nome: 'Corporativo', botao: 'Quero a LZ na minha empresa', assunto: 'a minha empresa', videos: [reel1, reel2] },
-    { id: 'eventos', nome: 'Eventos em geral', botao: 'Quero a LZ no meu evento', assunto: 'o meu evento', videos: [reel2, reel1] }
-].filter(c => c.videos.length);
+    { espera: true, id: 'aniversario-infantil', nome: 'Aniversário infantil', botao: 'Quero a LZ no aniversário', assunto: 'um aniversário infantil', videos: [reel2, reel1] },
+    { espera: true, id: 'corporativo', nome: 'Corporativo', botao: 'Quero a LZ na minha empresa', assunto: 'a minha empresa', videos: [reel1, reel2] },
+    { espera: true, id: 'eventos', nome: 'Eventos em geral', botao: 'Quero a LZ no meu evento', assunto: 'o meu evento', videos: [reel2, reel1] }
+].filter(c => c.videos.length && (!c.espera || location.search === '?teste'));
 // ==========================================
 
 const $ = id => document.getElementById(id);
@@ -77,6 +78,8 @@ chips.append(...CATEGORIAS.map(cat => {
     b.addEventListener('click', () => { history.replaceState(null, '', '#' + cat.id); abrir(cat); });
     return b;
 }));
+
+chips.hidden = CATEGORIAS.length < 2;
 
 let espera;
 feed.addEventListener('scroll', () => {
