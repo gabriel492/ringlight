@@ -40,7 +40,7 @@ e abrir http://localhost:8000. (Os vídeos precisam de um servidor que aceite re
    - `index.html`, `styles.css`, `main.js`, `.htaccess`
    - `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `logo-lz.png`, `og-image.jpg`
    - `luiza.jpeg`, `luiza-blazer-recorte.webp`, `lz.jpg`, `robots.txt`, `sitemap.xml`
-   - as pastas `clips/`, `fonts/` e `links/` inteiras
+   - as pastas `clips/`, `fonts/`, `links/` e `portfolio/` inteiras
 4. Arquivos que **não** precisam subir: `README.md`, `vercel.json`, `.gitignore` e a pasta `.git`.
 5. O `.htaccess` começa com ponto e fica oculto: no Gerenciador de Arquivos, em "Configurações", marcar "Mostrar arquivos ocultos" para conferir que ele foi.
 
@@ -49,8 +49,12 @@ e abrir http://localhost:8000. (Os vídeos precisam de um servidor que aceite re
 Trocar `https://ringlight-two.vercel.app/` pelo endereço definitivo em:
 
 - `index.html` (canonical, `og:url`, `og:image` e JSON-LD)
-- `links/index.html` (canonical, `og:url` e `og:image`)
+- `links/index.html` e `portfolio/index.html` (canonical, `og:url` e `og:image`)
 - `robots.txt` e `sitemap.xml`
+
+## Página de portfólio
+
+Fica em `/portfolio`. Os vídeos e as categorias são uma lista no começo de `portfolio/portfolio.js`; os arquivos vão em `clips/`. Hoje os mesmos dois vídeos se repetem nas quatro categorias: quando entrarem os definitivos, tirar o `noindex` de `portfolio/index.html`, incluir a página no `sitemap.xml` e ligar o botão "Ver mais" no site.
 
 ## Página de links
 
