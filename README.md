@@ -54,7 +54,7 @@ Trocar `https://ringlight-two.vercel.app/` pelo endereço definitivo em:
 
 ## Página de portfólio
 
-Fica em `/portfolio`. Os vídeos e as categorias são uma lista no começo de `portfolio/portfolio.js`; os arquivos vão em `clips/`. Hoje só casamento tem vídeos certos; as outras três ficam com `espera: true` e aparecem apenas em `/portfolio?teste`. Quando entrarem os definitivos, apagar o `espera: true`, tirar o `noindex` de `portfolio/index.html` e incluir a página no `sitemap.xml`.
+Fica em `/portfolio`. Os vídeos e as categorias são uma lista no começo de `portfolio/portfolio.js`; os arquivos vão em `clips/`. Hoje os mesmos dois vídeos se repetem nas quatro categorias. Quando entrarem os definitivos, tirar o `noindex` de `portfolio/index.html` e incluir a página no `sitemap.xml`.
 
 ## Página de links
 
