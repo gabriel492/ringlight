@@ -16,7 +16,7 @@ const CATEGORIAS = [
 // ==========================================
 
 const $ = id => document.getElementById(id);
-const feed = $('feed'), chips = $('chips'), thumbs = $('thumbs'), count = $('count'), cta = $('cta');
+const feed = $('feed'), chips = $('chips'), thumbs = $('thumbs'), dots = $('dots'), count = $('count'), cta = $('cta');
 const calmo = window.matchMedia('(prefers-reduced-motion: reduce)');
 let atual = null, indice = -1;
 
@@ -35,6 +35,7 @@ function ativar(i) {
     indice = i;
     [...feed.children].forEach((s, k) => { if (k !== i) pausar(s); s.tabIndex = k === i ? 0 : -1; });
     [...thumbs.children].forEach((t, k) => t.setAttribute('aria-current', String(k === i)));
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
     const total = atual.videos.length;
     count.textContent = total > 1 ? `Vídeo ${i + 1} de ${total}, arraste para ver mais` : '';
     if (calmo.matches) feed.children[i].classList.add('is-paused'); else tocar(feed.children[i]);
@@ -65,6 +66,7 @@ function abrir(cat) {
         t.addEventListener('click', () => feed.scrollTo({ top: i * feed.clientHeight, behavior: calmo.matches ? 'auto' : 'smooth' }));
         return t;
     }));
+    dots.replaceChildren(...(cat.videos.length > 1 ? cat.videos : []).map(() => criar('span', {})));
     [...chips.children].forEach((b, k) => b.setAttribute('aria-pressed', String(CATEGORIAS[k] === cat)));
     cta.textContent = cat.botao;
     cta.href = 'https://wa.me/5541984614507?text=' + encodeURIComponent(`Olá, Luiza! Vi o seu portfólio e quero um orçamento para ${cat.assunto}.`);
@@ -90,3 +92,7 @@ window.addEventListener('resize', () => { feed.scrollTop = Math.max(indice, 0) *
 const doEndereco = () => CATEGORIAS.find(c => '#' + c.id === location.hash) || CATEGORIAS[0];
 window.addEventListener('hashchange', () => abrir(doEndereco()));
 abrir(doEndereco());
+
+// na chegada, o vídeo sobe um pouquinho e volta, para mostrar que dá para arrastar
+if (atual.videos.length > 1) setTimeout(() => { if (indice === 0 && feed.scrollTop === 0) feed.classList.add('dica'); }, 1600);
+feed.addEventListener('animationend', () => feed.classList.remove('dica'));
